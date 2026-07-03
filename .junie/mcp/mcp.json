@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\Users\\hecto\\.config\\herd\\bin\\php84\\php.exe",
+            "args": [
+                "C:\\Users\\hecto\\Herd\\tripline-api\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
