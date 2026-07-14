@@ -16,6 +16,9 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
+            $table->string('favorite_destination')->nullable();
+            $table->string('provider_name')->nullable();
+            $table->unsignedInteger('provider_id')->default(1);
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
