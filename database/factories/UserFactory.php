@@ -24,11 +24,19 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+
+        $providersName = ['Local', 'Facebook', 'Google'];
+
+        $providersId = ['1', '2', '3'];
+
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'favorite_destination' => $this->faker->word(),
+            'provider_name' => $this->faker->randomElement($providersName),
+            'provider_id' => $this->faker->randomElement($providersId),
+            'password' => static::$password ??= Hash::make('password'.$this->faker->word()),
             'remember_token' => Str::random(10),
         ];
     }

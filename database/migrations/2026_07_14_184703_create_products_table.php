@@ -17,9 +17,9 @@ return new class extends Migration
             $table->string('slug');
             $table->float('price');
             $table->text('description');
-            $table->json('sizes');
-            $table->json('colors');
-            $table->json('variants');
+            $table->jsonb('sizes');
+            $table->jsonb('colors');
+            $table->jsonb('variants');
             $table->timestamps();
         });
     }

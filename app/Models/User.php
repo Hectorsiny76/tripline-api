@@ -30,4 +30,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function trips()
+    {
+        return $this->belongsToMany(Trip::class, 'user_trip', 'user_id', 'trip_id');
+    }
 }

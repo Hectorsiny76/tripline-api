@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('destinations', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('slug')->unique();
-            $table->date('duration');
+            $table->string('slug');
+            $table->unsignedInteger('duration_days');
             $table->enum('difficulty', ['easy', 'medium', 'hard'])->default('easy');
             $table->float('base_price');
             $table->unsignedBigInteger('capacity');
             $table->foreignId('operator_id')->constrained('operators')->cascadeOnDelete();
-            $table->json('activities');
+            $table->jsonb('activities');
             $table->timestamps();
         });
     }

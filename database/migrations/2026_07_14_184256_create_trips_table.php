@@ -16,7 +16,7 @@ return new class extends Migration
             $table->date('date');
             $table->float('total_price');
             $table->string('reference')->unique();
-            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->enum('status', ['COMPLETED', 'PENDING', 'CANCELLED'])->default('PENDING');
             $table->string('token')->unique();
             $table->foreignId('destination_id')->constrained('destinations')->cascadeOnDelete();
             $table->foreignId('package_id')->constrained('packages')->cascadeOnDelete();
