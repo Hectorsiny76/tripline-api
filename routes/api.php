@@ -14,6 +14,10 @@ Route::get('/health', function(){
    ]);
 });
 
+Route::get('/', function () {
+    return response()->json(['mensaje' => 'API desarrollada para el proyecto de tripline, una agencia de viajes extremos, encuentra su url aqui: https://trip-line-lemon.vercel.app/']);
+});
+
 Route::get('/destinations', [DestinationController::class, 'index']);
 
 Route::get('/packages', [PackageController::class, 'index']);
