@@ -14,7 +14,15 @@ class PackageController extends Controller
     {
         $packages = Package::all();
 
-        return response()->json(['packages' => $packages]);
+        $arrangedPackages = [];
+
+        foreach ($packages as $package) {
+
+            $arrangedPackages[$package->name] = $package;
+
+        }
+
+        return response()->json(['packages' => $arrangedPackages]);
     }
 
     /**

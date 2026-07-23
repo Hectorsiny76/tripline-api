@@ -12,6 +12,8 @@ class Package extends Model
 
     protected $table = 'packages';
 
+    protected $hidden = ['created_at', 'updated_at', 'id'];
+
     protected $fillable = ['name', 'slug', 'multiplier', 'description'];
 
     public function trips()

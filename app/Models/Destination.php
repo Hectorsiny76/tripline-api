@@ -12,14 +12,15 @@ class Destination extends Model
 
     protected $table = 'destinations';
 
-    protected $hidden = ['created_at', 'updated_at'];
+    protected $hidden = ['created_at', 'updated_at', 'id'];
 
-    protected $fillable = ['name', 'slug', 'duration', 'difficulty', 'base_price', 'capacity', 'operator_id', 'activities'];
+    protected $fillable = ['name', 'slug', 'duration', 'difficulty', 'base_price', 'capacity', 'operator_id', 'activities', 'dates'];
 
     protected function casts(): array
     {
         return [
             'activities' => 'array',
+            'dates' => 'array',
         ];
     }
 

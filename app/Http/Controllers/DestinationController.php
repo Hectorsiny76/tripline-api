@@ -14,7 +14,20 @@ class DestinationController extends Controller
     {
         $destinations = Destination::with('operator')->get();
 
-        return response()->json(['destinos' => $destinations]);
+        $arrangedDestinations = [];
+
+        foreach ($destinations as $destination) {
+
+            $slug = $destination->slug;
+
+            $destinationColumns = $destination->toArray();
+
+            unset($destinationColumns['slug']);
+
+            $arrangedDestinations[$slug] = $destinationColumns;
+        }
+
+        return response()->json(['destinations' => $arrangedDestinations]);
     }
 
     /**
